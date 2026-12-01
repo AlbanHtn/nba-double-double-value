@@ -1,0 +1,15 @@
+POTENTIEL À MINUTES HAUTES — nba, saisons régulières 2015-16 à 2025-26
+1915 joueur-saisons (>= 10 matchs à 8-22 min et >= 5 à >= 28 min), 36199 matchs hauts prédits depuis les matchs bas.
+
+taux (production, p_dd_taux) : prédit 0.106, observé 0.129, biais -2.3 pt [-2.7 ; -1.8]
+taux + surdispersion NB      : prédit 0.101, observé 0.129, biais -2.8 pt [-3.2 ; -2.3]
+logit (calculable sur 2% des matchs) : prédit 0.873, observé 0.652, biais +22.1 pt [+14.6 ; +29.8]
+
+Par quintile de prédiction (taux) :
+                             n  predit  observe
+q                                              
+(-0.0009999364, 0.00279]  7241   0.001    0.008
+(0.00279, 0.0124]         7240   0.007    0.027
+(0.0124, 0.0448]          7240   0.025    0.065
+(0.0448, 0.168]           7240   0.093    0.126
+(0.168, 0.982]            7238   0.403    0.417

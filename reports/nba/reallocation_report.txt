@@ -1,0 +1,47 @@
+==============================================================================
+RÉALLOCATION DES MINUTES APRÈS ABSENCE
+==============================================================================
+
+calibré sur 2024-25 (31366 lignes d'effectif)
+  alpha = 0.156   (part de l'excès de vacance à ajouter)
+  beta  = 2.0     (bonus d'affinité d'archétype)
+  mode  = marge    (pondération de la répartition)
+
+évalué sur 2025-26 : 25986 lignes joueur-match jouées
+
+  vacance brute médiane : 43.6 min  (profondeur normale de rotation)
+  EXCÈS de vacance : médiane +0.5, q90 +42.4, max +175.3 min
+
+  sous-ensemble                     n  RMSE base  RMSE réall.    gain  biais base
+  ensemble du test              25986      7.250        7.126   1.71%        0.23
+  excès > 0                     13169      7.515        7.344   2.27%       -1.17
+  excès >= 10 min                9764      7.728        7.504   2.91%       -1.61
+  excès >= 20 min                6823      8.053        7.747   3.81%       -2.19
+  excès >= 30 min                4570      8.449        8.034   4.91%       -2.84
+
+--- Le cas visé : un titulaire du même archétype manque ---
+  n = 4902
+  minutes réelles moyennes      : 22.33
+  baseline seule                : 20.91   (biais -1.42)
+  après réallocation            : 21.39   (biais -0.94)
+  RMSE : 8.167 -> 7.978   (+2.31 %)
+
+  En points de P(DD) (3,94 pt/min) : le biais passe de 5.6 pt à 3.7 pt
+
+--- Les 15 plus gros bonus prédits, et ce qui s'est passé ---
+  joueur                     base   prévu   réel  erreur
+  Dariq Whitehead            18.4    23.6   24.0    -0.4
+  Rayan Rupert               20.7    25.4   40.0   -14.6
+  Dariq Whitehead            19.1    23.7   39.0   -15.3
+  Ron Harper Jr.             11.9    16.6   37.0   -20.4
+  Brooks Barnhizer           10.8    15.3   33.0   -17.7
+  Trey Alexander              6.2    10.6   11.0    -0.4
+  RayJ Dennis                 7.2    11.6   27.0   -15.4
+  Brooks Barnhizer           10.7    15.0   26.0   -11.0
+  Max Shulga                 14.1    18.4   18.0    +0.4
+  Jahmai Mashack             22.5    26.8   48.0   -21.2
+  Rayan Rupert               21.6    25.7   42.0   -16.3
+  Branden Carlson            10.0    14.2   37.0   -22.8
+  Rob Dillingham              9.1    13.3   22.0    -8.7
+  Jordan Walsh               15.3    19.4   33.0   -13.6
+  Trey Alexander              6.5    10.5   15.0    -4.5

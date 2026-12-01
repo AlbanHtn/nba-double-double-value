@@ -1,0 +1,55 @@
+# Base DuckDB — volumineuse et entièrement reproductible via run_ingest.py
+data/
+*.duckdb
+*.duckdb.wal
+
+# Environnement
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets — aucun token, clé d'API ou identifiant d'opérateur ne doit sortir
+.env
+.env.*
+secrets.json
+*.key
+credentials*
+
+# Historique de paris personnel et relevés de cotes (données financières
+# nominatives) — ne doit jamais entrer dans l'historique git, même par un
+# `git add -A` distrait. Motifs génériques, valables Winamax/Unibet/Betclic.
+Historique_Paris_*.txt
+*_Winamax_*.txt
+*_Unibet_*.txt
+*_Betclic_*.txt
+Cotes_de_la_nuit_*.txt
+Côtes_de_la_nuit_*.txt
+# Dossier des cartes de cotes et historiques de paris, par ligue : ignoré en
+# entier, quel que soit le nom de fichier.
+cotes/
+
+# Rapports générés : les .txt de trace sont versionnés volontairement
+# (ce sont les preuves des décisions), les CSV intermédiaires non.
+# `reports/<ligue>/` depuis la fusion. Les CSV NBA commités avant la fusion
+# restent suivis (les retirer ne purgerait pas l'historique).
+reports/**/*.csv
+
+# Listes du soir et bilans : une par date, régénérables par
+# run_slate(_pregame).py / run_slate_bilan.py à partir de la table
+# `slate_prediction` (DuckDB, gitignorée) qui EST l'historique de référence.
+# Sorties d'exploitation, pas des traces de décision à elles seules.
+reports/**/slate_*.txt
+reports/**/joueurs.html
+reports/**/bilan_*.txt
+
+# Logs des tâches planifiées (routine du matin, absence, gabarit) --
+# diagnostics locaux, pas des traces de décision.
+logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

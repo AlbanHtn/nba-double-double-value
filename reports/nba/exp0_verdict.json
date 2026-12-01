@@ -1,0 +1,7 @@
+{
+  "delta_uncond_pp": 5.78437731704487,
+  "delta_cond_pp": 1.4828253024077365,
+  "share_explained_by_minutes": 0.7436499693686504,
+  "kill_switch_threshold_pp": 1.5,
+  "passes": false
+}

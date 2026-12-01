@@ -1,0 +1,74 @@
+==========================================================================
+SENSIBILITÉ DU P(DD) AUX MINUTES JOUÉES
+==========================================================================
+
+n lignes joueur-match : 75652
+seuil DD : 10 (deux catégories sur trois)
+
+--- archétype 'big' (n=13897) ---
+  minutes        n    P(DD)
+     (0, 16]   4722     0.2 %
+    (16, 20]   1957     3.4 %
+    (20, 24]   1725    12.1 %
+    (24, 28]   1847    26.3 %
+    (28, 32]   1684    43.9 %
+    (32, 36]   1230    58.7 %
+    (36, 48]    730    67.9 %
+
+--- archétype 'hub' (n=1055) ---
+  minutes        n    P(DD)
+     (0, 16]     15     0.0 %
+    (16, 20]     28     3.6 %
+    (20, 24]     65    16.9 %
+    (24, 28]    133    24.8 %
+    (28, 32]    230    57.0 %
+    (32, 36]    273    77.3 %
+    (36, 48]    308    89.6 %
+
+--- archétype 'playmaker' (n=9985) ---
+  minutes        n    P(DD)
+     (0, 16]   1592     0.0 %
+    (16, 20]    912     0.2 %
+    (20, 24]   1107     2.2 %
+    (24, 28]   1312     6.3 %
+    (28, 32]   1714    15.3 %
+    (32, 36]   1877    22.7 %
+    (36, 48]   1461    35.3 %
+
+--- archétype 'wing' (n=50715) ---
+  minutes        n    P(DD)
+     (0, 16]  14365     0.0 %
+    (16, 20]   5840     0.1 %
+    (20, 24]   6626     0.7 %
+    (24, 28]   7039     1.8 %
+    (28, 32]   6730     4.0 %
+    (32, 36]   5980     8.5 %
+    (36, 48]   4124    15.3 %
+
+==========================================================================
+PENTE LOCALE — archétype 'big', 20-34 min (n=6431)
+==========================================================================
+
+  3.94 point de P(DD) par minute de jeu
+
+  seuil de value visé            : 2.0 pt
+  ajustement minimal audible     : 0.51 min
+  valeur retenue dans config.py  : 0.50 min
+
+==========================================================================
+MISE EN PERSPECTIVE
+==========================================================================
+
+  RMSE baseline figée saison N-1 (état initial)  8.34 min ->  32.9 pt de P(DD)
+  RMSE baseline glissante (état actuel)          7.17 min ->  28.3 pt de P(DD)
+  sigma médian de la distribution de minutes     7.01 min ->  27.6 pt de P(DD)
+  effet de remplacement réel mesuré              1.40 min ->   5.5 pt de P(DD)
+
+  Lecture : l'erreur de baseline domine l'effet de remplacement
+  d'un ordre de grandeur — d'où l'ordre de traitement retenu,
+  couverture et dispersion AVANT raffinement de l'élasticité.
+
+  Le sigma est du même ordre que le RMSE, ce qui est le signe
+  d'une incertitude honnêtement estimée et non d'un modèle qui
+  se croit précis. C'est cette largeur, et pas la moyenne seule,
+  que le module `marginals` devra propager jusqu'au seuil de 10.

@@ -1,0 +1,11 @@
+AUDIT AVDIJA — K du prior des taux : production (a) contre saison à saison (k)
+Saisons 2017-18 à 2025-26, matchs d'équipe 1-15, segment gelé. Lignes : 98134.
+
+E1 bras (a) : n = 4050, P moy 31.62, DD obs 30.20, biais +1.42 pt [-0.04 ; +2.91], ECE 2.21 (réf. 1.49), p = 0.055, perte log 0.5315
+E1 bras (k) : n = 4050, P moy 33.22, DD obs 30.20, biais +3.02 pt [+1.64 ; +4.45], ECE 3.02 (réf. 1.50), p = 0.000, perte log 0.5251
+E2 (P_a − P_k >= 2 pt, n = 712) bras (a) : P moy 44.39, DD obs 35.39, biais +9.00 pt [+5.22 ; +12.93]
+E2 (P_a − P_k >= 2 pt, n = 712) bras (k) : P moy 38.76, DD obs 35.39, biais +3.37 pt [-0.59 ; +7.42]
+
+(i) E2 : (a) surestime OUI ; (k) correct OUI
+(ii) E1 : (k) au moins aussi bien calibré non
+DÉCISION : PRODUCTION INCHANGÉE (critère non rempli)

@@ -1,0 +1,60 @@
+==========================================================================
+EXPÉRIENCE 0 — DÉPENDANCE PTS / REB / AST
+==========================================================================
+
+Observations joueur-match : 75,652
+Joueur-saisons            : 1,345
+
+--- 1. Calibration des marginales conditionnelles (à lire d'abord) ---
+Si l'ECE dépasse ~1 pt, le delta ci-dessous n'est pas de la dépendance
+mais de l'erreur de marginale. Réparer avant d'interpréter.
+
+cat   ece_pp
+ast 0.152495
+pts 1.271505
+reb 0.391238
+
+--- 2. Écart DD observé vs indépendance ---
+                     model group     n    p_obs    p_ind  delta_pp    se_pp         z
+       M0 (inconditionnel)   ALL 75652 0.083382 0.070966  1.241591 0.100512 12.352612
+ M1 (conditionnel minutes)   ALL 75652 0.083382 0.079846  0.353531 0.100512  3.517289
+M0 | population pertinente   ALL 19507 0.208592 0.150748  5.784377 0.290907 19.883964
+M1 | population pertinente   ALL 19507 0.208592 0.193764  1.482825 0.290907  5.097255
+
+--- 3. Segmentation (M1, population pertinente) ---
+                  model     group    n    p_obs    p_ind  delta_pp    se_pp
+       M1 par archétype       big 5532 0.295192 0.259672  3.551941 0.613263
+       M1 par archétype       hub  336 0.309524 0.313559 -0.403495 2.522039
+       M1 par archétype playmaker 4899 0.206165 0.204163  0.200112 0.577988
+       M1 par archétype      wing 8740 0.151259 0.141612  0.964686 0.383259
+M1 par bande de minutes     12-20  477 0.096436 0.082871  1.356540 1.351574
+M1 par bande de minutes     20-28 4401 0.184731 0.159486  2.524502 0.584985
+M1 par bande de minutes     28-34 7570 0.209247 0.193551  1.569566 0.467522
+M1 par bande de minutes       34+ 7059 0.230344 0.222855  0.748896 0.501147
+
+--- 4. Corrélation résiduelle (cible de la copule) ---
+    group    pair     n      corr
+      ALL pts-reb 19507  0.056998
+      ALL pts-ast 19507 -0.003915
+      ALL reb-ast 19507  0.040210
+     wing pts-reb  8740  0.024309
+     wing pts-ast  8740 -0.003548
+     wing reb-ast  8740  0.035614
+playmaker pts-reb  4899  0.017610
+playmaker pts-ast  4899 -0.007247
+playmaker reb-ast  4899  0.083704
+      big pts-reb  5532  0.096224
+      big pts-ast  5532  0.006649
+      big reb-ast  5532  0.052368
+      hub pts-reb   336  0.020346
+      hub pts-ast   336 -0.049761
+      hub reb-ast   336  0.061972
+
+==========================================================================
+Delta inconditionnel      : +5.78 pts
+Delta conditionnel minutes: +1.48 pts
+Part expliquée par minutes: 74.4%
+Seuil kill-switch         : 1.50 pts
+
+VERDICT : KILL — la jambe structurelle ne tient pas
+==========================================================================

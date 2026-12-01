@@ -1,0 +1,14 @@
+==============================================================================
+M5, ÉTAPE 1 — BESOIN DE RÉALLOCATION (nba, 2025-26)
+==============================================================================
+
+P de production (bras b de M1). Titulaire = rotation, déclaré OUT/DOUBTFUL, >= 26 min de moyenne avant,
+même archétype 2024-25. 1226 absences de titulaire repérées.
+
+  tous les joueur-soirs              n =  26651 | y − P -0.35 pt [-0.70 ; -0.03] | ECE p = 0.060 | minutes prévues − réelles +0.36
+  signalés (titulaire même arch. absent) n =   6004 | y − P +1.23 pt [+0.65 ; +1.84] | ECE p = 0.000 | minutes prévues − réelles -1.41
+  signalés, segment big 20-34        n =    155 | y − P +5.00 pt [+0.13 ; +10.54] | ECE p = 0.495 | minutes prévues − réelles -1.31
+
+==============================================================================
+VERDICT (critère fixé avant lancement) : MANQUE D'INFORMATION -> étape 2 (backtest avec / sans réallocation)
+==============================================================================

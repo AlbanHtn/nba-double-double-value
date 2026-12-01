@@ -1,0 +1,15 @@
+==============================================================================
+M5, ÉTAPE 2 — RÉALLOCATION PRÉ-MATCH, AVEC / SANS (nba, 2025-26)
+==============================================================================
+
+Bras r = production + réallocation (alpha 0.156, beta 2.0, marge, vacance de référence nulle), rapport du jour.
+Lignes appariées : 26651. Signalés (titulaire même arch. déclaré absent) : 6004.
+
+  signalés : y − P production +1.23 pt -> avec réallocation +0.86 pt
+  réduction d'écart absolu +0.37 pt, IC95 % apparié grappe [+0.33 ; +0.42]
+  signalés du segment (n = 184) : +7.52 -> +5.88 pt, réduction +1.64 [+1.28 ; +1.93]
+  segment entier, bras r (n = 2515) : calibration_test p = 0.472, y − P -0.46 pt [-2.13 ; +1.30]
+
+==============================================================================
+DÉCISION (critère fixé avant lancement) : ADOPTER la réallocation pré-match
+==============================================================================

@@ -1,0 +1,63 @@
+==========================================================================
+MODULE MARGINALS — binomiale négative quasi-poissonienne
+==========================================================================
+
+calibré sur ['2023-24', '2024-25'], évalué sur 2025-26
+
+    cat     phi    biais        n
+    pts   2.432   1.0190    25637
+    reb   1.117   1.0024    25637
+    ast   1.153   1.0217    25637
+
+  phi = variance / moyenne. À 1, la Poisson suffit — c'est presque
+  le cas des rebonds et des passes, pas du tout celui des points.
+
+--- P(catégorie >= 10), trois paramétrisations ---
+
+  pts — taux réel 48.53 %
+    k fixe                     prédit 44.84 %   ECE 3.69 pt   Brier 0.12714
+    k proportionnel            prédit 46.58 %   ECE 2.22 pt   Brier 0.12636
+    k prop. + biais corrigé    prédit 47.46 %   ECE 1.69 pt   Brier 0.12587
+
+  reb — taux réel 7.18 %
+    k fixe                     prédit  7.21 %   ECE 0.28 pt   Brier 0.04407
+    k proportionnel            prédit  7.16 %   ECE 0.28 pt   Brier 0.04405
+    k prop. + biais corrigé    prédit  7.22 %   ECE 0.23 pt   Brier 0.04405
+
+  ast — taux réel 2.25 %
+    k fixe                     prédit  2.35 %   ECE 0.17 pt   Brier 0.01713
+    k proportionnel            prédit  2.15 %   ECE 0.23 pt   Brier 0.01710
+    k prop. + biais corrigé    prédit  2.32 %   ECE 0.17 pt   Brier 0.01713
+
+--- Courbe de fiabilité de la variante retenue ---
+
+  pts :          bande       n    prédit   observé
+          (0.0, 0.05]    4207      1.5 %      0.9 %
+         (0.05, 0.15]    2659      9.7 %      7.9 %
+          (0.15, 0.3]    3143     22.2 %     23.2 %
+           (0.3, 0.5]    3763     40.0 %     43.4 %
+           (0.5, 0.7]    3614     60.0 %     63.2 %
+           (0.7, 1.0]    8600     88.9 %     89.7 %
+
+  reb :          bande       n    prédit   observé
+          (0.0, 0.05]   18825      0.8 %      0.9 %
+         (0.05, 0.15]    3448      8.9 %      8.2 %
+          (0.15, 0.3]    1725     21.4 %     21.9 %
+           (0.3, 0.5]    1037     38.9 %     38.5 %
+           (0.5, 0.7]     567     59.0 %     60.5 %
+           (0.7, 1.0]     384     80.2 %     78.9 %
+
+  ast :          bande       n    prédit   observé
+          (0.0, 0.05]   23135      0.3 %      0.4 %
+         (0.05, 0.15]    1627      9.0 %      8.4 %
+          (0.15, 0.3]     748     21.3 %     20.3 %
+           (0.3, 0.5]     342     38.4 %     33.9 %
+           (0.5, 0.7]      96     58.3 %     54.2 %
+           (0.7, 1.0]      38     77.7 %     81.6 %
+
+==========================================================================
+Le modèle compositionnel FGA->FG->3P->FT prévu en plan B n'a pas été
+nécessaire : la forme quasi-poissonienne suffit à ramener les points
+sous le seuil de value. Sa justification théorique reste valide (les
+points sont 2xFG2 + 3xFG3 + FT, pas un comptage unitaire) — c'est le
+recours si la calibration se dégrade sur une autre saison.

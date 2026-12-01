@@ -1,0 +1,13 @@
+# Python 3.12 (cf. .python-version). Versions FIXÉES : ce sont celles qui ont
+# produit les rapports de référence (reports/<ligue>/) ; une version plus récente
+# de pandas/numpy/scipy peut décaler un chiffre et casser une non-régression au
+# bit près. Monter une version = relancer run_all_checks.py ET comparer les
+# rapports avant/après, dans un commit à part.
+nba_api==1.11.4
+duckdb==1.5.6
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+pypdf==6.19.0        # lecture des rapports d'absence NBA (PDF)
+requests==2.34.2     # téléchargement des rapports (nba_api l'installe déjà)

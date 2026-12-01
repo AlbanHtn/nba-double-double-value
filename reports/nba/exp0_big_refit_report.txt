@@ -1,0 +1,46 @@
+==========================================================================
+REFIT ÉLASTICITÉ MINUTES — DÉDIÉ ARCHÉTYPE 'BIG'
+==========================================================================
+
+n lignes 'big' utilisées pour le refit : 13897
+
+--- Calibration REB : courbe poolée (avant) ---
+ bucket    n   p_pred    p_obs    gap_pp
+      0 1739 0.001907 0.000000 -0.190683
+      1 1736 0.017379 0.002880 -1.449916
+      2 1737 0.048877 0.024755 -2.412190
+      3 1739 0.101707 0.080506 -2.120115
+      4 1735 0.196548 0.199424  0.287526
+      5 1737 0.338878 0.363270  2.439166
+      6 1737 0.526195 0.550950  2.475513
+      7 1737 0.769780 0.779505  0.972478
+
+--- Calibration REB : courbe dédiée 'big' (après) ---
+Si le |gap_pp| ne suit plus le même motif systématique bas->haut,
+l'élasticité archétype-spécifique a résorbé le biais.
+ bucket    n   p_pred    p_obs    gap_pp
+      0 1738 0.001629 0.000000 -0.162921
+      1 1739 0.015299 0.003450 -1.184904
+      2 1736 0.044678 0.023618 -2.106039
+      3 1736 0.095831 0.079493 -1.633757
+      4 1740 0.191318 0.198851  0.753224
+      5 1736 0.339687 0.354263  1.457520
+      6 1736 0.533663 0.556452  2.278868
+      7 1736 0.779733 0.785714  0.598081
+
+n matchs (population identique à avant) : 5532
+p_obs(DD)                                : 0.2952
+delta, courbe poolée (référence)         : +3.55 pt
+delta, courbe dédiée 'big'                : +3.34 pt
+
+Bootstrap (courbe dédiée 'big', 2000 tirages) :
+  médiane = +3.35 pt   IC95% = [+2.57, +4.09] pt
+
+Seuil kill-switch : 1.50 pt
+
+Lecture : si la borne basse de l'IC95% reste nettement au-dessus du
+seuil malgré la correction, le signal 'big' est confirmé -- pas un
+artefact de courbe minutes mal spécifiée. S'il s'effondre vers ou
+sous le seuil, le +3.55pt du run précédent était en bonne partie un
+biais de modèle, pas une vraie dépendance résiduelle.
+==========================================================================

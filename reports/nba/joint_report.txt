@@ -1,0 +1,79 @@
+==========================================================================
+MODULE JOINT — copule contre indépendance
+==========================================================================
+
+corrélations estimées sur ['2023-24', '2024-25'], appliquées à 2025-26
+
+  archétype            n    pts-reb    pts-ast    reb-ast
+  _global          25637    +0.0611    -0.0067    +0.0629
+  big               5086    +0.1094    +0.0018    +0.0499
+  playmaker         3204    +0.0499    -0.0363    +0.0601
+  wing             17043    +0.0497    -0.0019    +0.0663
+
+  Rappel Exp0 (chemin de calcul entièrement différent) : `big`
+  pts-reb ~+0,096, reb-ast ~+0,052. La concordance est une
+  validation croisée de la chaîne, pas une redite.
+
+--- 1. Taille de l'écart copule − indépendance ---
+
+  population entière (n=25986)
+    écart moyen +0.12 pt | médian +0.02 pt | q90 +0.41 pt | max +2.13 pt
+  segment GO (big, P entre 5 % et 60 %) (n=2057)
+    écart moyen +0.95 pt | médian +1.07 pt | q90 +1.76 pt | max +2.13 pt
+    seuil de value visé : 2.0 pt
+
+--- 2. Laquelle est calibrée contre la réalité ? ---
+
+  L'ECE est BIAISÉE VERS LE HAUT sur petit échantillon : un modèle
+  parfaitement calibré en affiche une strictement positive. La
+  colonne « référence » donne l'ECE qu'un modèle parfait produirait
+  sur ces mêmes probabilités et ces mêmes effectifs. C'est à ELLE
+  qu'il faut comparer, jamais à zéro.
+
+                                  n      ECE     référence  p-value
+  population entière — DD observé 7.28 %
+    indépendance              25986     0.45    0.29 +-0.08    0.037 <-- suspect
+    copule                    25986     0.36    0.30 +-0.09    0.253
+
+  segment GO — DD observé 28.29 %
+    indépendance               2057     2.78    1.76 +-0.53    0.028 <-- suspect
+    copule                     2057     2.35    1.80 +-0.55    0.160
+
+--- 3. Fiabilité de la copule sur le segment GO ---
+           bande      n    copule    indép.   observé
+      (0.0, 0.1]    329      7.8 %      6.8 %      9.7 %
+      (0.1, 0.2]    552     14.8 %     13.5 %     17.8 %
+      (0.2, 0.3]    375     25.0 %     23.8 %     24.8 %
+      (0.3, 0.4]    343     35.0 %     34.1 %     39.7 %
+      (0.4, 0.5]    256     44.6 %     44.1 %     43.4 %
+      (0.5, 0.7]    202     55.1 %     55.0 %     55.4 %
+
+--- 3 bis. Calibration des MARGINALES sur le segment GO ---
+                                  n      ECE     référence  p-value
+  pts                          2057     2.07    2.03 +-0.54    0.455
+  reb                          2057     2.94    2.19 +-0.57    0.113
+  ast                          2057     0.42    0.30 +-0.14    0.175
+
+  Les ECE brutes paraissent mauvaises comparées aux 1,69 / 0,23 /
+  0,17 pt de la population entière. Elles ne le sont pas : sur
+  2 000 lignes au lieu de 26 000, la référence monte d'autant.
+
+
+--- 4. Exemple de sortie quotidienne (seuils de cote) ---
+  10 plus gros écarts copule − indépendance du segment GO :
+
+  joueur                     P(DD)   indép.   écart   cote mini (8 %)
+  Rudy Gobert                21.6%    19.4%  +2.13              4.64
+  Moussa Diabaté             20.8%    18.7%  +2.13              4.80
+  Robert Williams III        20.2%    18.1%  +2.12              4.94
+  Donovan Clingan            20.6%    18.5%  +2.11              4.85
+  Yves Missi                 19.4%    17.3%  +2.10              5.16
+  Oscar Tshiebwe             25.6%    23.5%  +2.09              3.90
+  Zach Edey                  27.1%    25.0%  +2.08              3.69
+  Robert Williams III        22.0%    20.0%  +2.08              4.54
+  Robert Williams III        19.9%    17.8%  +2.08              5.02
+  Neemias Queta              27.2%    25.1%  +2.07              3.68
+
+  La colonne « cote mini » suppose un overround de 8 %. Elle n'est
+  qu'illustrative : la marge réelle du marché DD reste à relever
+  (HANDOFF §5), et c'est elle qui décide.

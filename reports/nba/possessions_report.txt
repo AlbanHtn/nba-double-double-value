@@ -1,0 +1,38 @@
+==========================================================================
+MODULE POSSESSIONS — ce que le pace pèse réellement
+==========================================================================
+
+7380 lignes équipe-match, 3690 matchs
+
+--- 1. Distribution du pace par match ---
+  2023-24 : moyenne 100.94  écart-type  4.52  [85.2 ; 115.5]
+  2024-25 : moyenne 101.41  écart-type  4.78  [87.0 ; 117.7]
+  2025-26 : moyenne 102.02  écart-type  4.97  [85.8 ; 121.8]
+
+--- 2. Qui fait varier les possessions d'un joueur ? ---
+  coefficient de variation des minutes : 0.4744
+  coefficient de variation du pace     : 0.0471
+  -> part de variance imputable au pace : 0.98 %
+
+--- 3. Prévisibilité du pace (2025-26, n=2460) ---
+  K de shrinkage estimé sur les saisons antérieures : 5.4 matchs
+  écart-type du pace à prédire : 4.97
+  moyenne de ligue seule  : RMSE 4.977
+  rating d'équipe seul    : RMSE 4.638
+  multiplicatif éq × adv  : RMSE 4.233
+  -> gain du modèle complet sur la moyenne de ligue : 14.9 %
+
+--- 4. Taux par possession vs per-36 ---
+  (taux estimé sur la 1re moitié de saison, compteurs prédits sur la 2e)
+  30378 lignes, 474 joueurs
+
+    cat    per-36   par poss.     gain
+    pts    5.5425      5.5174    0.45%
+    reb    2.3119      2.3032    0.38%
+    ast    1.8819      1.8802    0.09%
+
+  Conclusion : la quantité par possession est la bonne quantité
+  théorique et elle est gratuite, mais elle ne change pas le
+  résultat. Le module reste mince — pas de machinerie
+  distributionnelle propre, la distribution des possessions se
+  déduit de celle des minutes par un facteur d'échelle.

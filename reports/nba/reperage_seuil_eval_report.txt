@@ -1,0 +1,380 @@
+COTE SEUIL « À SUIVRE » — calibration de P(DD | joue), nba
+Saisons de test 2017-18 à 2025-26 ; σ estimé sur les saisons antérieures.
+Critère fixé avant lancement : |biais| <= 1 pt sur l'ensemble, les « minutes en hausse » (>= +5 min) et les outsiders (< 22 min, DD% <= 25 %), puis perte log minimale.
+
+=== N = 1 derniers matchs — 219005 matchs de test ; σ_N par saison : 2017-18: 7.84, 2018-19: 7.73, 2019-20: 7.73, 2020-21: 7.71, 2021-22: 7.71, 2022-23: 7.74, 2023-24: 7.78, 2024-25: 7.78, 2025-26: 7.78
+  V4, poids estimés avant 2025-26 : minutes (1.635, 0.479, 0.457), σ 6.73, taux (fenêtre, période) pts: (0.08, 0.94), reb: (0.06, 0.94), ast: (0.10, 0.92), stl: (0.02, 0.96), blk: (0.03, 0.91)
+  méthode               groupe                    n   P moy  DD obs   biais          IC 95 %    ECE   réf.      p  logloss
+  V0 période            ensemble             219005    8.07    8.54   -0.47  [-0.70 ; -0.27]   0.91   0.11  0.000   0.2113
+  V0 période            minutes en hausse     55444    5.46    9.31   -3.85  [-4.17 ; -3.51]   3.85   0.17  0.000   0.2611
+  V0 période            outsiders             99616    1.57    2.77   -1.20  [-1.40 ; -1.03]   1.20   0.04  0.000   0.1183
+  V1 fenêtre, ponctuel  ensemble             219005    7.92    8.54   -0.62  [-0.79 ; -0.46]   2.59   0.11  0.000   0.2427
+  V1 fenêtre, ponctuel  minutes en hausse     55444   12.33    9.31   +3.03  [+2.69 ; +3.33]   4.27   0.25  0.000   0.2552
+  V1 fenêtre, ponctuel  outsiders             99616    2.12    2.77   -0.65  [-0.76 ; -0.54]   1.93   0.08  0.000   0.1486
+  V2 fenêtre, σ_N       ensemble             219005    9.44    8.54   +0.90  [+0.72 ; +1.06]   1.57   0.12  0.000   0.2116
+  V2 fenêtre, σ_N       minutes en hausse     55444   14.10    9.31   +4.79  [+4.48 ; +5.12]   4.79   0.27  0.000   0.2498
+  V2 fenêtre, σ_N       outsiders             99616    3.55    2.77   +0.78  [+0.66 ; +0.90]   1.21   0.10  0.000   0.1128
+  V3 forme pure         ensemble             219005   11.51    8.54   +2.97  [+2.80 ; +3.11]   5.40   0.13  0.000   0.2835
+  V3 forme pure         minutes en hausse     55444   16.93    9.31   +7.63  [+7.37 ; +7.88]   9.07   0.29  0.000   0.3330
+  V3 forme pure         outsiders             99616    5.00    2.77   +2.23  [+2.14 ; +2.33]   3.34   0.12  0.000   0.1597
+  V2 + isotonique       ensemble             219005    8.36    8.54   -0.18  [-0.36 ; -0.01]   0.40   0.11  0.000   0.2095
+  V2 + isotonique       minutes en hausse     55444   12.42    9.31   +3.11  [+2.81 ; +3.37]   3.11   0.25  0.000   0.2403
+  V2 + isotonique       outsiders             99616    3.26    2.77   +0.49  [+0.37 ; +0.60]   0.79   0.09  0.000   0.1105
+  V4 poids + isotonique ensemble             219005    8.47    8.54   -0.07  [-0.25 ; +0.09]   0.34   0.11  0.000   0.2019
+  V4 poids + isotonique minutes en hausse     55444    8.95    9.31   -0.36  [-0.67 ; -0.09]   0.74   0.22  0.000   0.2331
+  V4 poids + isotonique outsiders             99616    2.31    2.77   -0.46  [-0.63 ; -0.32]   0.49   0.07  0.000   0.1065
+  -> retenu pour N = 1 : V4 poids + isotonique
+  calibration par décile (méthode retenue) :
+        n  predit  observe
+    21901    0.01     0.18
+    21900    0.09     0.44
+    21901    0.30     0.61
+    21900    0.73     1.21
+    21901    1.53     2.08
+    21900    3.05     3.48
+    21900    5.78     5.71
+    21901    9.81     9.06
+    21900   17.37    17.21
+    21901   46.00    45.41
+  σ_N à utiliser en production (toutes saisons disponibles) : 7.785
+  zone des paris, par tranche de P (écart prédit − observé, IC 95 % par grappes) :
+    V2 fenêtre, σ_N : zone 20-80 % +6.29 pt (n = 32713)
+      P [0.0, 0.05)    n= 137673  prédit   1.1  observé   1.6  écart -0.55 [-0.63 ; -0.47]
+      P [0.05, 0.1)    n=  24250  prédit   7.2  observé   7.1  écart +0.09 [-0.24 ; +0.45]
+      P [0.1, 0.2)     n=  23218  prédit  14.4  observé  12.1  écart +2.23 [+1.64 ; +2.73]
+      P [0.2, 0.3)     n=  11839  prédit  24.5  observé  20.3  écart +4.16 [+3.28 ; +5.16]
+      P [0.3, 0.4)     n=   7093  prédit  34.6  observé  27.8  écart +6.78 [+5.49 ; +8.21]
+      P [0.4, 0.5)     n=   4855  prédit  44.8  observé  38.1  écart +6.72 [+4.50 ; +8.78]
+      P [0.5, 0.6)     n=   3899  prédit  54.8  observé  46.5  écart +8.31 [+6.44 ; +10.57]
+      P [0.6, 0.7)     n=   2991  prédit  64.7  observé  56.1  écart +8.58 [+6.10 ; +11.11]
+      P [0.7, 0.8)     n=   2036  prédit  74.7  observé  65.9  écart +8.76 [+5.67 ; +12.02]
+      P [0.8, 1.0)     n=   1151  prédit  85.5  observé  74.6  écart +10.87 [+7.87 ; +14.51]
+    V2 + isotonique : zone 20-80 % +0.41 pt (n = 28010)
+      P [0.0, 0.05)    n= 134920  prédit   1.1  observé   1.5  écart -0.46 [-0.54 ; -0.38]
+      P [0.05, 0.1)    n=  29995  prédit   7.3  observé   7.3  écart -0.03 [-0.42 ; +0.32]
+      P [0.1, 0.2)     n=  26080  prédit  14.1  observé  13.6  écart +0.46 [-0.15 ; +0.98]
+      P [0.2, 0.3)     n=  10732  prédit  24.3  observé  24.3  écart -0.02 [-1.21 ; +1.10]
+      P [0.3, 0.4)     n=   5867  prédit  34.9  observé  34.7  écart +0.22 [-1.46 ; +2.14]
+      P [0.4, 0.5)     n=   4222  prédit  44.1  observé  43.9  écart +0.25 [-1.97 ; +2.32]
+      P [0.5, 0.6)     n=   3539  prédit  55.0  observé  54.1  écart +0.87 [-1.23 ; +3.00]
+      P [0.6, 0.7)     n=   1600  prédit  64.5  observé  62.1  écart +2.47 [-0.98 ; +5.42]
+      P [0.7, 0.8)     n=   2050  prédit  73.2  observé  72.0  écart +1.21 [-1.55 ; +4.54]
+    V4 poids + isotonique : zone 20-80 % +0.16 pt (n = 27323)
+      P [0.0, 0.05)    n= 137529  prédit   1.1  observé   1.5  écart -0.39 [-0.48 ; -0.32]
+      P [0.05, 0.1)    n=  28225  prédit   7.3  observé   6.8  écart +0.48 [+0.12 ; +0.88]
+      P [0.1, 0.2)     n=  25844  prédit  14.3  observé  13.5  écart +0.74 [+0.16 ; +1.32]
+      P [0.2, 0.3)     n=   8994  prédit  23.7  observé  24.0  écart -0.25 [-1.42 ; +0.84]
+      P [0.3, 0.4)     n=   6529  prédit  34.3  observé  34.5  écart -0.25 [-2.08 ; +1.28]
+      P [0.4, 0.5)     n=   3971  prédit  45.6  observé  45.1  écart +0.50 [-1.70 ; +2.62]
+      P [0.5, 0.6)     n=   2557  prédit  54.5  observé  54.0  écart +0.53 [-1.97 ; +3.29]
+      P [0.6, 0.7)     n=   3015  prédit  64.2  observé  62.2  écart +2.04 [-0.50 ; +4.73]
+      P [0.7, 0.8)     n=   2257  prédit  74.6  observé  75.2  écart -0.60 [-3.46 ; +2.66]
+  table isotonique de production (toutes saisons, σ_N toutes saisons) : (0.0000, 0.0515, 0.0980, 0.1278, 0.1651, 0.2118, 0.2392, 0.2815, 0.3323, 0.3804, 0.4125, 0.4641, 0.5329, 0.5620, 0.6016, 0.6854, 0.7120, 0.7575, 0.7745, 0.7745, 1.0000)
+
+=== N = 2 derniers matchs — 219005 matchs de test ; σ_N par saison : 2017-18: 7.02, 2018-19: 6.94, 2019-20: 6.95, 2020-21: 6.94, 2021-22: 6.95, 2022-23: 6.99, 2023-24: 7.03, 2024-25: 7.03, 2025-26: 7.03
+  V4, poids estimés avant 2025-26 : minutes (1.389, 0.608, 0.337), σ 6.57, taux (fenêtre, période) pts: (0.15, 0.87), reb: (0.11, 0.89), ast: (0.18, 0.84), stl: (0.04, 0.94), blk: (0.06, 0.88)
+  méthode               groupe                    n   P moy  DD obs   biais          IC 95 %    ECE   réf.      p  logloss
+  V0 période            ensemble             219005    8.07    8.54   -0.47  [-0.69 ; -0.25]   0.91   0.11  0.000   0.2113
+  V0 période            minutes en hausse     47861    4.68    8.99   -4.31  [-4.69 ; -3.89]   4.32   0.18  0.000   0.2650
+  V0 période            outsiders             99616    1.57    2.77   -1.20  [-1.37 ; -1.01]   1.20   0.04  0.000   0.1183
+  V1 fenêtre, ponctuel  ensemble             219005    7.48    8.54   -1.06  [-1.23 ; -0.88]   2.15   0.10  0.000   0.2286
+  V1 fenêtre, ponctuel  minutes en hausse     47861   10.05    8.99   +1.06  [+0.73 ; +1.36]   3.17   0.25  0.000   0.2469
+  V1 fenêtre, ponctuel  outsiders             99616    1.65    2.77   -1.12  [-1.24 ; -1.00]   1.62   0.07  0.000   0.1413
+  V2 fenêtre, σ_N       ensemble             219005    8.78    8.54   +0.24  [+0.09 ; +0.44]   1.06   0.11  0.000   0.2051
+  V2 fenêtre, σ_N       minutes en hausse     47861   11.64    8.99   +2.64  [+2.33 ; +2.97]   2.64   0.27  0.000   0.2368
+  V2 fenêtre, σ_N       outsiders             99616    2.86    2.77   +0.09  [-0.02 ; +0.20]   0.87   0.09  0.000   0.1089
+  V3 forme pure         ensemble             219005   10.14    8.54   +1.60  [+1.47 ; +1.72]   3.25   0.12  0.000   0.2382
+  V3 forme pure         minutes en hausse     47861   13.65    8.99   +4.65  [+4.41 ; +4.86]   5.53   0.29  0.000   0.2763
+  V3 forme pure         outsiders             99616    3.71    2.77   +0.94  [+0.85 ; +1.02]   1.95   0.11  0.000   0.1314
+  V2 + isotonique       ensemble             219005    8.41    8.54   -0.13  [-0.30 ; +0.03]   0.34   0.11  0.000   0.2041
+  V2 + isotonique       minutes en hausse     47861   11.13    8.99   +2.14  [+1.82 ; +2.45]   2.14   0.26  0.000   0.2338
+  V2 + isotonique       outsiders             99616    2.89    2.77   +0.12  [-0.00 ; +0.23]   0.55   0.08  0.000   0.1077
+  V4 poids + isotonique ensemble             219005    8.41    8.54   -0.13  [-0.30 ; +0.02]   0.32   0.11  0.000   0.1999
+  V4 poids + isotonique minutes en hausse     47861    8.57    8.99   -0.43  [-0.73 ; -0.17]   0.87   0.23  0.000   0.2300
+  V4 poids + isotonique outsiders             99616    2.28    2.77   -0.49  [-0.63 ; -0.38]   0.51   0.07  0.000   0.1057
+  -> retenu pour N = 2 : V4 poids + isotonique
+  calibration par décile (méthode retenue) :
+        n  predit  observe
+    21901    0.01     0.18
+    21900    0.07     0.35
+    21901    0.25     0.72
+    21900    0.65     1.00
+    21901    1.39     2.05
+    21900    2.81     3.32
+    21900    5.44     5.40
+    21901    9.78     9.12
+    21900   17.27    17.26
+    21901   46.46    45.99
+  σ_N à utiliser en production (toutes saisons disponibles) : 7.026
+  zone des paris, par tranche de P (écart prédit − observé, IC 95 % par grappes) :
+    V2 fenêtre, σ_N : zone 20-80 % +3.68 pt (n = 30059)
+      P [0.0, 0.05)    n= 142757  prédit   1.0  observé   1.6  écart -0.59 [-0.67 ; -0.51]
+      P [0.05, 0.1)    n=  23100  prédit   7.2  observé   7.4  écart -0.22 [-0.60 ; +0.19]
+      P [0.1, 0.2)     n=  22121  prédit  14.3  observé  13.2  écart +1.08 [+0.45 ; +1.61]
+      P [0.2, 0.3)     n=  10851  prédit  24.5  observé  21.5  écart +3.04 [+2.04 ; +3.99]
+      P [0.3, 0.4)     n=   6322  prédit  34.6  observé  31.5  écart +3.11 [+1.42 ; +4.79]
+      P [0.4, 0.5)     n=   4550  prédit  44.8  observé  41.6  écart +3.19 [+1.27 ; +5.20]
+      P [0.5, 0.6)     n=   3644  prédit  54.8  observé  49.6  écart +5.19 [+2.92 ; +7.41]
+      P [0.6, 0.7)     n=   2778  prédit  64.7  observé  58.7  écart +6.04 [+3.70 ; +9.04]
+      P [0.7, 0.8)     n=   1914  prédit  74.6  observé  70.6  écart +4.00 [+1.07 ; +6.50]
+      P [0.8, 1.0)     n=    968  prédit  85.0  observé  76.9  écart +8.11 [+5.46 ; +11.39]
+    V2 + isotonique : zone 20-80 % +0.71 pt (n = 26635)
+      P [0.0, 0.05)    n= 136476  prédit   1.1  observé   1.5  écart -0.39 [-0.47 ; -0.32]
+      P [0.05, 0.1)    n=  30123  prédit   7.3  observé   7.2  écart +0.17 [-0.21 ; +0.50]
+      P [0.1, 0.2)     n=  25718  prédit  14.2  observé  14.2  écart +0.03 [-0.58 ; +0.66]
+      P [0.2, 0.3)     n=   7925  prédit  24.2  observé  24.0  écart +0.15 [-0.96 ; +1.30]
+      P [0.3, 0.4)     n=   7004  prédit  35.0  observé  34.6  écart +0.38 [-1.07 ; +1.92]
+      P [0.4, 0.5)     n=   3760  prédit  44.1  observé  44.4  écart -0.30 [-2.53 ; +1.83]
+      P [0.5, 0.6)     n=   3008  prédit  55.3  observé  51.4  écart +3.91 [+1.72 ; +6.32]
+      P [0.6, 0.7)     n=   2929  prédit  64.7  observé  62.8  écart +1.93 [-0.72 ; +4.67]
+      P [0.7, 0.8)     n=   2009  prédit  74.3  observé  74.9  écart -0.58 [-3.46 ; +2.51]
+    V4 poids + isotonique : zone 20-80 % +0.35 pt (n = 27079)
+      P [0.0, 0.05)    n= 139930  prédit   1.1  observé   1.5  écart -0.39 [-0.47 ; -0.31]
+      P [0.05, 0.1)    n=  25608  prédit   7.3  observé   6.9  écart +0.35 [-0.03 ; +0.71]
+      P [0.1, 0.2)     n=  26071  prédit  14.0  observé  13.6  écart +0.33 [-0.21 ; +0.81]
+      P [0.2, 0.3)     n=   9103  prédit  24.5  observé  24.3  écart +0.24 [-0.90 ; +1.17]
+      P [0.3, 0.4)     n=   6172  prédit  34.4  observé  34.8  écart -0.40 [-1.99 ; +1.10]
+      P [0.4, 0.5)     n=   3818  prédit  44.7  observé  44.0  écart +0.71 [-1.38 ; +2.38]
+      P [0.5, 0.6)     n=   3208  prédit  55.7  observé  54.7  écart +1.00 [-1.37 ; +3.32]
+      P [0.6, 0.7)     n=   2771  prédit  65.0  observé  63.6  écart +1.44 [-1.03 ; +3.98]
+      P [0.7, 0.8)     n=   2007  prédit  74.5  observé  74.4  écart +0.01 [-2.69 ; +3.00]
+      P [0.8, 1.0)     n=    317  prédit  83.6  observé  84.2  écart -0.62 [-5.21 ; +5.59]
+  table isotonique de production (toutes saisons, σ_N toutes saisons) : (0.0000, 0.0600, 0.0976, 0.1418, 0.1726, 0.2102, 0.2756, 0.3378, 0.3655, 0.4231, 0.4499, 0.5055, 0.5569, 0.6190, 0.6646, 0.6944, 0.7646, 0.7729, 0.7729, 0.9167, 1.0000)
+
+=== N = 3 derniers matchs — 219005 matchs de test ; σ_N par saison : 2017-18: 6.77, 2018-19: 6.70, 2019-20: 6.71, 2020-21: 6.71, 2021-22: 6.72, 2022-23: 6.77, 2023-24: 6.80, 2024-25: 6.80, 2025-26: 6.81
+  V4, poids estimés avant 2025-26 : minutes (1.302, 0.672, 0.276), σ 6.53, taux (fenêtre, période) pts: (0.21, 0.81), reb: (0.16, 0.84), ast: (0.25, 0.77), stl: (0.05, 0.93), blk: (0.08, 0.86)
+  méthode               groupe                    n   P moy  DD obs   biais          IC 95 %    ECE   réf.      p  logloss
+  V0 période            ensemble             219005    8.07    8.54   -0.47  [-0.71 ; -0.24]   0.91   0.11  0.000   0.2113
+  V0 période            minutes en hausse     43732    4.23    8.80   -4.58  [-4.99 ; -4.19]   4.59   0.18  0.000   0.2654
+  V0 période            outsiders             99616    1.57    2.77   -1.20  [-1.37 ; -1.01]   1.20   0.04  0.000   0.1183
+  V1 fenêtre, ponctuel  ensemble             219005    7.32    8.54   -1.22  [-1.39 ; -1.05]   2.04   0.10  0.000   0.2252
+  V1 fenêtre, ponctuel  minutes en hausse     43732    8.97    8.80   +0.16  [-0.14 ; +0.46]   2.56   0.24  0.000   0.2420
+  V1 fenêtre, ponctuel  outsiders             99616    1.47    2.77   -1.30  [-1.43 ; -1.17]   1.60   0.06  0.000   0.1402
+  V2 fenêtre, σ_N       ensemble             219005    8.55    8.54   +0.01  [-0.15 ; +0.16]   0.87   0.11  0.000   0.2032
+  V2 fenêtre, σ_N       minutes en hausse     43732   10.51    8.80   +1.71  [+1.42 ; +2.06]   1.87   0.27  0.000   0.2309
+  V2 fenêtre, σ_N       outsiders             99616    2.61    2.77   -0.16  [-0.27 ; -0.06]   0.78   0.08  0.000   0.1080
+  V3 forme pure         ensemble             219005    9.62    8.54   +1.08  [+0.98 ; +1.18]   2.44   0.12  0.000   0.2229
+  V3 forme pure         minutes en hausse     43732   12.17    8.80   +3.36  [+3.13 ; +3.61]   4.10   0.29  0.000   0.2554
+  V3 forme pure         outsiders             99616    3.24    2.77   +0.47  [+0.38 ; +0.56]   1.46   0.10  0.000   0.1220
+  V2 + isotonique       ensemble             219005    8.42    8.54   -0.12  [-0.28 ; +0.03]   0.41   0.11  0.000   0.2026
+  V2 + isotonique       minutes en hausse     43732   10.37    8.80   +1.57  [+1.29 ; +1.87]   1.57   0.27  0.000   0.2298
+  V2 + isotonique       outsiders             99616    2.71    2.77   -0.06  [-0.18 ; +0.06]   0.59   0.08  0.000   0.1071
+  V4 poids + isotonique ensemble             219005    8.42    8.54   -0.12  [-0.26 ; +0.03]   0.35   0.11  0.000   0.1991
+  V4 poids + isotonique minutes en hausse     43732    8.34    8.80   -0.46  [-0.75 ; -0.16]   0.94   0.24  0.000   0.2268
+  V4 poids + isotonique outsiders             99616    2.30    2.77   -0.47  [-0.58 ; -0.36]   0.49   0.07  0.000   0.1052
+  -> retenu pour N = 3 : V4 poids + isotonique
+  calibration par décile (méthode retenue) :
+        n  predit  observe
+    21901    0.01     0.16
+    21900    0.07     0.37
+    21901    0.24     0.67
+    21900    0.62     1.07
+    21901    1.36     1.95
+    21900    2.75     3.22
+    21900    5.41     5.23
+    21901    9.80     9.23
+    21900   17.41    17.19
+    21901   46.58    46.31
+  σ_N à utiliser en production (toutes saisons disponibles) : 6.807
+  zone des paris, par tranche de P (écart prédit − observé, IC 95 % par grappes) :
+    V2 fenêtre, σ_N : zone 20-80 % +2.67 pt (n = 29165)
+      P [0.0, 0.05)    n= 144583  prédit   1.0  observé   1.6  écart -0.60 [-0.68 ; -0.52]
+      P [0.05, 0.1)    n=  22672  prédit   7.2  observé   7.6  écart -0.34 [-0.73 ; +0.03]
+      P [0.1, 0.2)     n=  21692  prédit  14.3  observé  13.6  écart +0.64 [+0.01 ; +1.25]
+      P [0.2, 0.3)     n=  10578  prédit  24.5  observé  22.3  écart +2.23 [+1.20 ; +3.30]
+      P [0.3, 0.4)     n=   5952  prédit  34.6  observé  32.4  écart +2.18 [+0.59 ; +3.76]
+      P [0.4, 0.5)     n=   4502  prédit  44.8  observé  42.1  écart +2.71 [+0.68 ; +5.10]
+      P [0.5, 0.6)     n=   3563  prédit  54.8  observé  51.3  écart +3.56 [+1.11 ; +5.96]
+      P [0.6, 0.7)     n=   2766  prédit  64.7  observé  62.0  écart +2.77 [-0.11 ; +5.51]
+      P [0.7, 0.8)     n=   1804  prédit  74.7  observé  69.9  écart +4.82 [+1.40 ; +7.67]
+      P [0.8, 1.0)     n=    893  prédit  84.5  observé  78.3  écart +6.23 [+3.43 ; +10.10]
+    V2 + isotonique : zone 20-80 % +0.36 pt (n = 25764)
+      P [0.0, 0.05)    n= 139243  prédit   1.0  observé   1.5  écart -0.42 [-0.49 ; -0.35]
+      P [0.05, 0.1)    n=  25366  prédit   7.3  observé   7.0  écart +0.26 [-0.11 ; +0.68]
+      P [0.1, 0.2)     n=  28530  prédit  14.7  observé  14.1  écart +0.54 [-0.02 ; +1.18]
+      P [0.2, 0.3)     n=   7809  prédit  23.6  observé  24.3  écart -0.77 [-2.17 ; +0.57]
+      P [0.3, 0.4)     n=   5331  prédit  35.8  observé  35.3  écart +0.47 [-1.04 ; +2.23]
+      P [0.4, 0.5)     n=   4696  prédit  44.8  observé  43.5  écart +1.34 [-0.48 ; +3.62]
+      P [0.5, 0.6)     n=   3287  prédit  55.4  observé  53.7  écart +1.70 [-0.68 ; +4.10]
+      P [0.6, 0.7)     n=   2370  prédit  64.9  observé  64.3  écart +0.53 [-2.24 ; +3.28]
+      P [0.7, 0.8)     n=   2271  prédit  73.2  observé  73.3  écart -0.11 [-3.02 ; +3.26]
+    V4 poids + isotonique : zone 20-80 % +0.12 pt (n = 27086)
+      P [0.0, 0.05)    n= 140312  prédit   1.1  observé   1.4  écart -0.38 [-0.46 ; -0.31]
+      P [0.05, 0.1)    n=  25173  prédit   7.3  observé   6.9  écart +0.36 [+0.03 ; +0.68]
+      P [0.1, 0.2)     n=  26149  prédit  14.2  observé  13.6  écart +0.59 [+0.02 ; +1.13]
+      P [0.2, 0.3)     n=   8731  prédit  24.0  observé  23.9  écart +0.11 [-0.98 ; +1.27]
+      P [0.3, 0.4)     n=   6491  prédit  34.3  observé  35.2  écart -0.94 [-2.61 ; +0.73]
+      P [0.4, 0.5)     n=   3668  prédit  44.1  observé  44.1  écart -0.02 [-2.32 ; +2.12]
+      P [0.5, 0.6)     n=   3014  prédit  55.0  observé  53.2  écart +1.76 [-0.77 ; +4.17]
+      P [0.6, 0.7)     n=   2725  prédit  64.5  observé  63.7  écart +0.87 [-1.69 ; +3.52]
+      P [0.7, 0.8)     n=   2457  prédit  73.7  observé  73.4  écart +0.30 [-2.41 ; +2.95]
+      P [0.8, 1.0)     n=    285  prédit  84.5  observé  83.2  écart +1.30 [-1.48 ; +4.65]
+  table isotonique de production (toutes saisons, σ_N toutes saisons) : (0.0000, 0.0581, 0.0987, 0.1479, 0.1789, 0.2179, 0.2674, 0.3442, 0.3846, 0.4355, 0.4754, 0.5017, 0.5758, 0.6060, 0.6802, 0.6842, 0.7487, 0.7955, 0.8086, 0.8086, 1.0000)
+
+=== N = 5 derniers matchs — 219005 matchs de test ; σ_N par saison : 2017-18: 6.62, 2018-19: 6.57, 2019-20: 6.59, 2020-21: 6.59, 2021-22: 6.60, 2022-23: 6.66, 2023-24: 6.69, 2024-25: 6.69, 2025-26: 6.70
+  V4, poids estimés avant 2025-26 : minutes (1.271, 0.737, 0.211), σ 6.55, taux (fenêtre, période) pts: (0.29, 0.72), reb: (0.23, 0.77), ast: (0.34, 0.67), stl: (0.07, 0.91), blk: (0.13, 0.82)
+  méthode               groupe                    n   P moy  DD obs   biais          IC 95 %    ECE   réf.      p  logloss
+  V0 période            ensemble             219005    8.07    8.54   -0.47  [-0.68 ; -0.24]   0.91   0.11  0.000   0.2113
+  V0 période            minutes en hausse     38875    3.80    8.48   -4.68  [-5.13 ; -4.27]   4.69   0.17  0.000   0.2639
+  V0 période            outsiders             99616    1.57    2.77   -1.20  [-1.39 ; -1.04]   1.20   0.04  0.000   0.1183
+  V1 fenêtre, ponctuel  ensemble             219005    7.16    8.54   -1.38  [-1.54 ; -1.23]   2.00   0.10  0.000   0.2238
+  V1 fenêtre, ponctuel  minutes en hausse     38875    7.91    8.48   -0.56  [-0.88 ; -0.23]   2.39   0.25  0.000   0.2396
+  V1 fenêtre, ponctuel  outsiders             99616    1.29    2.77   -1.48  [-1.63 ; -1.34]   1.67   0.06  0.000   0.1413
+  V2 fenêtre, σ_N       ensemble             219005    8.37    8.54   -0.17  [-0.32 ; -0.01]   0.78   0.11  0.000   0.2023
+  V2 fenêtre, σ_N       minutes en hausse     38875    9.46    8.48   +0.99  [+0.65 ; +1.35]   1.58   0.27  0.000   0.2265
+  V2 fenêtre, σ_N       outsiders             99616    2.39    2.77   -0.38  [-0.48 ; -0.27]   0.77   0.08  0.000   0.1081
+  V3 forme pure         ensemble             219005    9.17    8.54   +0.63  [+0.54 ; +0.73]   1.69   0.12  0.000   0.2113
+  V3 forme pure         minutes en hausse     38875   10.75    8.48   +2.27  [+2.00 ; +2.48]   2.79   0.29  0.000   0.2362
+  V3 forme pure         outsiders             99616    2.83    2.77   +0.06  [-0.02 ; +0.14]   1.14   0.09  0.000   0.1153
+  V2 + isotonique       ensemble             219005    8.34    8.54   -0.20  [-0.35 ; -0.01]   0.36   0.11  0.000   0.2016
+  V2 + isotonique       minutes en hausse     38875    9.47    8.48   +0.99  [+0.69 ; +1.28]   0.99   0.27  0.000   0.2254
+  V2 + isotonique       outsiders             99616    2.53    2.77   -0.24  [-0.36 ; -0.11]   0.52   0.08  0.000   0.1069
+  V4 poids + isotonique ensemble             219005    8.44    8.54   -0.10  [-0.24 ; +0.04]   0.27   0.11  0.000   0.1984
+  V4 poids + isotonique minutes en hausse     38875    8.13    8.48   -0.35  [-0.64 ; -0.05]   0.76   0.25  0.000   0.2231
+  V4 poids + isotonique outsiders             99616    2.33    2.77   -0.44  [-0.56 ; -0.31]   0.47   0.08  0.000   0.1052
+  -> retenu pour N = 5 : V4 poids + isotonique
+  calibration par décile (méthode retenue) :
+        n  predit  observe
+    21901    0.01     0.16
+    21900    0.07     0.42
+    21901    0.25     0.63
+    21900    0.64     1.11
+    21901    1.40     1.91
+    21900    2.84     3.07
+    21900    5.52     5.25
+    21901    9.74     9.25
+    21900   17.07    17.16
+    21901   46.91    46.43
+  σ_N à utiliser en production (toutes saisons disponibles) : 6.699
+  zone des paris, par tranche de P (écart prédit − observé, IC 95 % par grappes) :
+    V2 fenêtre, σ_N : zone 20-80 % +1.77 pt (n = 28360)
+      P [0.0, 0.05)    n= 145879  prédit   1.0  observé   1.6  écart -0.62 [-0.70 ; -0.54]
+      P [0.05, 0.1)    n=  22338  prédit   7.2  observé   7.8  écart -0.60 [-1.05 ; -0.16]
+      P [0.1, 0.2)     n=  21639  prédit  14.3  observé  13.7  écart +0.59 [+0.02 ; +1.21]
+      P [0.2, 0.3)     n=  10109  prédit  24.5  observé  22.8  écart +1.66 [+0.62 ; +2.72]
+      P [0.3, 0.4)     n=   5915  prédit  34.6  observé  32.7  écart +1.96 [+0.20 ; +3.53]
+      P [0.4, 0.5)     n=   4282  prédit  44.8  observé  43.4  écart +1.38 [-0.77 ; +3.28]
+      P [0.5, 0.6)     n=   3578  prédit  54.8  observé  52.5  écart +2.36 [-0.38 ; +4.92]
+      P [0.6, 0.7)     n=   2696  prédit  64.7  observé  63.9  écart +0.81 [-1.81 ; +3.33]
+      P [0.7, 0.8)     n=   1780  prédit  74.5  observé  71.5  écart +2.97 [+0.07 ; +6.05]
+      P [0.8, 1.0)     n=    789  prédit  84.1  observé  78.8  écart +5.27 [+2.34 ; +9.33]
+    V2 + isotonique : zone 20-80 % -0.02 pt (n = 26037)
+      P [0.0, 0.05)    n= 138867  prédit   1.1  observé   1.4  écart -0.39 [-0.47 ; -0.32]
+      P [0.05, 0.1)    n=  27960  prédit   7.4  observé   7.2  écart +0.11 [-0.24 ; +0.52]
+      P [0.1, 0.2)     n=  25854  prédit  14.4  observé  14.1  écart +0.25 [-0.33 ; +0.84]
+      P [0.2, 0.3)     n=   9104  prédit  24.2  observé  25.2  écart -0.97 [-2.23 ; +0.41]
+      P [0.3, 0.4)     n=   5013  prédit  35.0  observé  35.3  écart -0.31 [-2.15 ; +1.42]
+      P [0.4, 0.5)     n=   3712  prédit  44.5  observé  44.6  écart -0.06 [-2.05 ; +2.10]
+      P [0.5, 0.6)     n=   3212  prédit  54.5  observé  52.2  écart +2.32 [-0.30 ; +4.64]
+      P [0.6, 0.7)     n=   3207  prédit  65.5  observé  64.9  écart +0.64 [-1.94 ; +3.07]
+      P [0.7, 0.8)     n=   1789  prédit  73.7  observé  73.4  écart +0.33 [-2.71 ; +4.03]
+      P [0.8, 1.0)     n=    287  prédit  82.5  observé  81.9  écart +0.64 [-2.04 ; +4.82]
+    V4 poids + isotonique : zone 20-80 % +0.25 pt (n = 26783)
+      P [0.0, 0.05)    n= 139437  prédit   1.1  observé   1.4  écart -0.32 [-0.39 ; -0.25]
+      P [0.05, 0.1)    n=  26109  prédit   7.3  observé   6.9  écart +0.43 [+0.05 ; +0.81]
+      P [0.1, 0.2)     n=  26218  prédit  13.9  observé  13.7  écart +0.22 [-0.28 ; +0.68]
+      P [0.2, 0.3)     n=   9190  prédit  24.1  observé  24.4  écart -0.32 [-1.35 ; +0.74]
+      P [0.3, 0.4)     n=   5965  prédit  34.4  observé  34.9  écart -0.51 [-2.17 ; +1.26]
+      P [0.4, 0.5)     n=   3139  prédit  45.0  observé  43.9  écart +1.03 [-1.28 ; +3.21]
+      P [0.5, 0.6)     n=   3205  prédit  55.2  observé  53.0  écart +2.11 [-0.15 ; +3.99]
+      P [0.6, 0.7)     n=   3133  prédit  64.4  observé  63.8  écart +0.57 [-1.56 ; +2.81]
+      P [0.7, 0.8)     n=   2151  prédit  74.2  observé  73.8  écart +0.39 [-2.45 ; +3.37]
+      P [0.8, 1.0)     n=    458  prédit  84.3  observé  84.7  écart -0.45 [-3.79 ; +2.72]
+  table isotonique de production (toutes saisons, σ_N toutes saisons) : (0.0000, 0.0606, 0.0961, 0.1406, 0.1828, 0.2287, 0.2788, 0.3351, 0.3963, 0.4303, 0.4661, 0.5222, 0.5880, 0.6428, 0.6852, 0.7091, 0.7717, 0.8095, 0.8383, 1.0000, 1.0000)
+
+=== N = 10 derniers matchs — 219005 matchs de test ; σ_N par saison : 2017-18: 6.63, 2018-19: 6.59, 2019-20: 6.63, 2020-21: 6.63, 2021-22: 6.65, 2022-23: 6.70, 2023-24: 6.74, 2024-25: 6.74, 2025-26: 6.75
+  V4, poids estimés avant 2025-26 : minutes (1.388, 0.808, 0.135), σ 6.68, taux (fenêtre, période) pts: (0.44, 0.57), reb: (0.35, 0.65), ast: (0.49, 0.52), stl: (0.13, 0.85), blk: (0.21, 0.73)
+  méthode               groupe                    n   P moy  DD obs   biais          IC 95 %    ECE   réf.      p  logloss
+  V0 période            ensemble             219005    8.07    8.54   -0.47  [-0.71 ; -0.26]   0.91   0.11  0.000   0.2113
+  V0 période            minutes en hausse     31661    3.44    8.33   -4.89  [-5.42 ; -4.41]   4.89   0.18  0.000   0.2648
+  V0 période            outsiders             99616    1.57    2.77   -1.20  [-1.39 ; -1.04]   1.20   0.04  0.000   0.1183
+  V1 fenêtre, ponctuel  ensemble             219005    7.00    8.54   -1.54  [-1.71 ; -1.36]   2.01   0.10  0.000   0.2258
+  V1 fenêtre, ponctuel  minutes en hausse     31661    6.97    8.33   -1.36  [-1.71 ; -1.00]   2.42   0.28  0.000   0.2410
+  V1 fenêtre, ponctuel  outsiders             99616    1.07    2.77   -1.70  [-1.83 ; -1.55]   1.79   0.05  0.000   0.1473
+  V2 fenêtre, σ_N       ensemble             219005    8.24    8.54   -0.30  [-0.47 ; -0.14]   0.75   0.11  0.000   0.2027
+  V2 fenêtre, σ_N       minutes en hausse     31661    8.59    8.33   +0.26  [-0.09 ; +0.59]   1.35   0.30  0.000   0.2249
+  V2 fenêtre, σ_N       outsiders             99616    2.17    2.77   -0.60  [-0.72 ; -0.47]   0.78   0.07  0.000   0.1095
+  V3 forme pure         ensemble             219005    8.80    8.54   +0.26  [+0.16 ; +0.36]   1.12   0.11  0.000   0.2037
+  V3 forme pure         minutes en hausse     31661    9.56    8.33   +1.23  [+0.94 ; +1.51]   2.03   0.31  0.000   0.2258
+  V3 forme pure         outsiders             99616    2.45    2.77   -0.32  [-0.42 ; -0.22]   0.90   0.08  0.000   0.1112
+  V2 + isotonique       ensemble             219005    8.34    8.54   -0.20  [-0.37 ; -0.04]   0.44   0.11  0.000   0.2026
+  V2 + isotonique       minutes en hausse     31661    8.73    8.33   +0.40  [+0.06 ; +0.73]   1.01   0.29  0.000   0.2243
+  V2 + isotonique       outsiders             99616    2.31    2.77   -0.46  [-0.58 ; -0.34]   0.58   0.08  0.000   0.1086
+  V4 poids + isotonique ensemble             219005    8.44    8.54   -0.10  [-0.23 ; +0.02]   0.33   0.11  0.000   0.1983
+  V4 poids + isotonique minutes en hausse     31661    8.04    8.33   -0.29  [-0.58 ; +0.03]   0.71   0.29  0.000   0.2204
+  V4 poids + isotonique outsiders             99616    2.30    2.77   -0.47  [-0.59 ; -0.35]   0.52   0.07  0.000   0.1065
+  -> retenu pour N = 10 : V4 poids + isotonique
+  calibration par décile (méthode retenue) :
+        n  predit  observe
+    21901    0.01     0.16
+    21900    0.07     0.45
+    21901    0.24     0.72
+    21900    0.63     1.14
+    21901    1.36     1.85
+    21900    2.74     3.04
+    21900    5.34     5.25
+    21901    9.58     9.06
+    21900   17.00    16.96
+    21901   47.47    46.78
+  σ_N à utiliser en production (toutes saisons disponibles) : 6.749
+  zone des paris, par tranche de P (écart prédit − observé, IC 95 % par grappes) :
+    V2 fenêtre, σ_N : zone 20-80 % +1.32 pt (n = 27939)
+      P [0.0, 0.05)    n= 146583  prédit   1.0  observé   1.7  écart -0.66 [-0.74 ; -0.58]
+      P [0.05, 0.1)    n=  22237  prédit   7.2  observé   7.9  écart -0.69 [-1.18 ; -0.29]
+      P [0.1, 0.2)     n=  21582  prédit  14.3  observé  13.9  écart +0.43 [-0.26 ; +0.97]
+      P [0.2, 0.3)     n=  10260  prédit  24.5  observé  22.5  écart +1.95 [+0.78 ; +3.13]
+      P [0.3, 0.4)     n=   5438  prédit  34.7  observé  33.5  écart +1.20 [-0.37 ; +2.71]
+      P [0.4, 0.5)     n=   4226  prédit  44.9  observé  45.3  écart -0.44 [-2.73 ; +1.96]
+      P [0.5, 0.6)     n=   3645  prédit  54.8  observé  52.4  écart +2.42 [+0.15 ; +4.73]
+      P [0.6, 0.7)     n=   2692  prédit  64.8  observé  64.7  écart +0.10 [-2.58 ; +2.80]
+      P [0.7, 0.8)     n=   1678  prédit  74.5  observé  72.6  écart +1.89 [-1.44 ; +5.90]
+      P [0.8, 1.0)     n=    664  prédit  83.6  observé  82.1  écart +1.56 [-1.24 ; +5.06]
+    V2 + isotonique : zone 20-80 % +0.68 pt (n = 25196)
+      P [0.0, 0.05)    n= 141147  prédit   1.1  observé   1.5  écart -0.50 [-0.58 ; -0.42]
+      P [0.05, 0.1)    n=  25757  prédit   7.3  observé   7.2  écart +0.14 [-0.23 ; +0.55]
+      P [0.1, 0.2)     n=  26550  prédit  14.5  observé  14.4  écart +0.14 [-0.57 ; +0.78]
+      P [0.2, 0.3)     n=   7763  prédit  24.1  observé  24.1  écart -0.01 [-1.18 ; +1.10]
+      P [0.3, 0.4)     n=   5094  prédit  34.5  observé  34.1  écart +0.35 [-1.57 ; +2.01]
+      P [0.4, 0.5)     n=   3973  prédit  44.5  observé  45.3  écart -0.82 [-3.15 ; +1.85]
+      P [0.5, 0.6)     n=   3036  prédit  54.2  observé  51.4  écart +2.83 [+0.05 ; +5.44]
+      P [0.6, 0.7)     n=   2996  prédit  65.8  observé  62.7  écart +3.12 [+0.57 ; +5.87]
+      P [0.7, 0.8)     n=   2334  prédit  73.4  observé  73.1  écart +0.30 [-2.80 ; +3.53]
+      P [0.8, 1.0)     n=    355  prédit  86.4  observé  82.5  écart +3.82 [-1.69 ; +9.94]
+    V4 poids + isotonique : zone 20-80 % +0.78 pt (n = 26061)
+      P [0.0, 0.05)    n= 140595  prédit   1.1  observé   1.4  écart -0.37 [-0.45 ; -0.31]
+      P [0.05, 0.1)    n=  25972  prédit   7.3  observé   6.9  écart +0.33 [+0.00 ; +0.69]
+      P [0.1, 0.2)     n=  26014  prédit  14.2  observé  14.0  écart +0.12 [-0.46 ; +0.59]
+      P [0.2, 0.3)     n=   7981  prédit  24.6  observé  24.1  écart +0.56 [-0.51 ; +1.63]
+      P [0.3, 0.4)     n=   5807  prédit  34.6  observé  33.8  écart +0.82 [-0.57 ; +2.17]
+      P [0.4, 0.5)     n=   3696  prédit  44.3  observé  43.9  écart +0.40 [-1.48 ; +2.13]
+      P [0.5, 0.6)     n=   2905  prédit  55.7  observé  52.7  écart +3.08 [+0.80 ; +5.35]
+      P [0.6, 0.7)     n=   3282  prédit  64.5  observé  63.8  écart +0.73 [-1.34 ; +2.92]
+      P [0.7, 0.8)     n=   2390  prédit  73.8  observé  74.6  écart -0.74 [-3.08 ; +1.95]
+      P [0.8, 1.0)     n=    363  prédit  82.9  observé  85.4  écart -2.52 [-7.41 ; +2.19]
+  table isotonique de production (toutes saisons, σ_N toutes saisons) : (0.0000, 0.0591, 0.0983, 0.1400, 0.1872, 0.2302, 0.2825, 0.3382, 0.3906, 0.4450, 0.4847, 0.5496, 0.6126, 0.6421, 0.6917, 0.7302, 0.8209, 0.8209, 0.8322, 1.0000, 1.0000)
+
+=== Sous-groupes, V4 poids + isotonique, N = 1
+  1er match de la saison                P 20-80 %  n=    397  écart +2.24 [-1.98 ; +6.75]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    519  écart +9.40 [+4.81 ; +13.88]
+=== Sous-groupes, V4 poids + isotonique, N = 2
+  1er match de la saison                P 20-80 %  n=    405  écart +1.50 [-2.74 ; +5.71]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    499  écart +7.24 [+2.64 ; +11.94]
+=== Sous-groupes, V4 poids + isotonique, N = 3
+  1er match de la saison                P 20-80 %  n=    422  écart +3.13 [-1.04 ; +7.51]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    485  écart +5.77 [+0.03 ; +11.26]
+=== Sous-groupes, V4 poids + isotonique, N = 5
+  1er match de la saison                P 20-80 %  n=    430  écart +4.28 [-0.48 ; +8.62]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    473  écart +7.80 [+2.86 ; +13.03]
+=== Sous-groupes, V4 poids + isotonique, N = 10
+  1er match de la saison                P 20-80 %  n=    428  écart +4.30 [+0.24 ; +9.34]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    491  écart +10.62 [+5.24 ; +15.20]
+=== Sous-groupes, V2 + isotonique, N = 5
+  5 premiers matchs de la saison        toutes P   n=  18993  prédit  7.09  observé  6.99  écart +0.10 [-0.26 ; +0.51]
+  5 premiers matchs de la saison        P 20-80 %  n=   1852  prédit 40.38  observé 39.42  écart +0.97 [-1.71 ; +3.43]
+  1er match de la saison                toutes P   n=   3830  prédit  7.76  observé  6.87  écart +0.90 [+0.25 ; +1.58]
+  1er match de la saison                P 20-80 %  n=    412  prédit 39.68  observé 37.38  écart +2.30 [-2.20 ; +6.72]
+  changement d'équipe dans la fenêtre   toutes P   n=   9029  prédit  4.07  observé  3.90  écart +0.18 [-0.23 ; +0.58]
+  changement d'équipe dans la fenêtre   P 20-80 %  n=    409  prédit 37.80  observé 31.05  écart +6.75 [+0.06 ; +12.64]
+
+Résumé : N=1 -> V4 poids + isotonique ; N=2 -> V4 poids + isotonique ; N=3 -> V4 poids + isotonique ; N=5 -> V4 poids + isotonique ; N=10 -> V4 poids + isotonique
+Paramètres V4 de production : reperage_seuil_params.json

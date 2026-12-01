@@ -1,0 +1,55 @@
+==========================================================================
+SUIVI EXP0 — CALIBRATION PAR ARCHÉTYPE + BOOTSTRAP PAR GRAPPE
+==========================================================================
+
+--- ECE des marginales conditionnelles, PAR ARCHÉTYPE ---
+Si 'pts' est nettement plus élevé chez 'big' que chez les autres,
+le +3.55 pt de ce segment est suspect et doit être traité avec
+prudence avant toute décision.
+
+    group cat   ece_pp
+      big ast 0.013268
+      hub ast 2.405817
+playmaker ast 0.682577
+     wing ast 0.047738
+      big pts 1.653250
+      hub pts 1.175744
+playmaker pts 0.994712
+     wing pts 1.488531
+      big reb 1.543524
+      hub reb 3.191981
+playmaker reb 0.235333
+     wing reb 0.297624
+
+--- (c) Courbe de calibration par décile, archétype 'big' ---
+gap_pp > 0 : modèle SOUS-estime (le vrai +3.55pt serait un plancher)
+gap_pp < 0 : modèle SUR-estime (le vrai effet serait plus faible)
+
+cat  bucket    n   p_pred    p_obs    gap_pp
+pts       0 1740 0.011512 0.000575 -1.093728
+pts       1 1737 0.058029 0.037997 -2.003252
+pts       2 1739 0.150525 0.127085 -2.344062
+pts       3 1733 0.293102 0.299481  0.637824
+pts       4 1737 0.475165 0.495682  2.051682
+pts       5 1738 0.667435 0.677215  0.978048
+pts       6 1737 0.842702 0.859528  1.682620
+pts       7 1736 0.960444 0.961406  0.096107
+reb       0 1739 0.001907 0.000000 -0.190683
+reb       1 1736 0.017379 0.002880 -1.449916
+reb       2 1737 0.048877 0.024755 -2.412190
+reb       3 1739 0.101707 0.080506 -2.120115
+reb       4 1735 0.196548 0.199424  0.287526
+reb       5 1737 0.338878 0.363270  2.439166
+reb       6 1737 0.526195 0.550950  2.475513
+reb       7 1737 0.769780 0.779505  0.972478
+
+--- Bootstrap par grappe (joueur-saison), 2000 tirages ---
+
+Population pertinente (ALL)   n_joueur-saisons= 770  médiane=+1.49pt  IC95%=[+1.15, +1.84]pt
+Archétype 'big'               n_joueur-saisons= 210  médiane=+3.55pt  IC95%=[+2.76, +4.32]pt
+
+Lecture : si la borne basse de l'IC95% du 'big' reste au-dessus de
+1.50 pt (le seuil kill-switch), le signal
+sur ce segment est robuste même en tenant compte de la corrélation
+intra-joueur-saison — indépendamment du verdict agrégé.
+==========================================================================

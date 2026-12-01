@@ -1,0 +1,24 @@
+==============================================================================
+M1 — BACKTEST DU CHEMIN PRÉ-MATCH (nba, saison 2025-26)
+==============================================================================
+
+Monte-Carlo : 20000 tirages par soirée. Soirées : 164. Lignes : 53302 (deux bras).
+P = P(DD | joue), roster = joueurs présents au box score (biais assumé).
+Bras (b) : FORM_HALF_LIFE_SHORT = 15.0, FORM_SHORT_WEIGHT = 1.0, FORM_PRIOR_WEIGHT_GAMES = 10.0, FORM_HALF_LIFE_RATES = 1000000000.0, FORM_PRESENCE_SIGMA_BOOST = 0.0
+
+--- D1 : segment big 20-34 min, matchs d'équipe 1-15 ---
+  bras (a) : n = 453, ECE 4.08 pt (réf. nulle 4.34), p = 0.557 ; biais P − y +3.25 pt, IC95 % grappe [+0.14 ; +6.15] -> REJET
+  bras (b) : n = 457, ECE 2.23 pt (réf. nulle 4.31), p = 0.973 ; biais P − y +1.75 pt, IC95 % grappe [-1.60 ; +4.80] -> non rejeté
+
+--- D2 : segment (a) où P_a − P_b ≥ 2 pt ---
+  n = 1296, moyenne(P_a) − moyenne(y) = +4.81 pt, IC95 % grappe [+3.11 ; +6.70] -> BRUIT
+
+--- Pour information : reste de la saison (matchs 16+), segment ---
+  bras (a) : n = 2041, p = 0.010, biais +1.72 pt [+0.28 ; +3.15]
+  bras (b) : n = 1986, p = 0.922, biais -0.14 pt [-2.22 ; +1.87]
+
+==============================================================================
+DÉCISION (critères fixés avant lancement, audit M1) : bras (b) EN PRODUCTION (FORM_* neutralisés pour la NBA)
+Réserve : AVAILABILITY_P_PLAY mesuré sur cette même saison (sans effet ici :
+P(DD | joue) n'en dépend pas). Roster connu d'avance : couverture surestimée.
+==============================================================================

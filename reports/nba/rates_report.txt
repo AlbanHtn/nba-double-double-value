@@ -1,0 +1,41 @@
+==========================================================================
+MODULE RATES — évalué au seuil, pas seulement au RMSE
+==========================================================================
+
+saison de test : 2025-26
+K estimé par catégorie (en possessions) : pts=51, reb=63, ast=78
+
+--- 1. Taux seuls (minutes et pace réels), n=25986 ---
+    cat      RMSE     biais
+    pts    5.0272   -0.1675
+    reb    2.1297   -0.0184
+    ast    1.6731   -0.0615
+
+--- 2. Surdispersion par catégorie (paramètre k de la NB) ---
+  (variance résiduelle vs moyenne : au-delà de 1, une Poisson ne suffit pas)
+    pts : moyenne 10.596  variance résiduelle 25.273  ratio  2.39  k =    7.65
+    reb : moyenne  4.055  variance résiduelle  4.536  ratio  1.12  k =   34.17
+    ast : moyenne  2.430  variance résiduelle  2.799  ratio  1.15  k =   15.98
+
+--- 3. Probabilité P(catégorie >= 10) — la métrique qui compte ---
+
+  pts — taux réel 48.53 %
+    sans ajust. adverse    prédit 44.84 %  ECE 3.69 pt  Brier 0.12714
+
+  reb — taux réel 7.18 %
+    sans ajust. adverse    prédit  7.21 %  ECE 0.28 pt  Brier 0.04407
+    avec ajust. adverse    prédit  7.18 %  ECE 0.30 pt  Brier 0.04423
+    zone de bascule (n=3750) : écart moyen 2.44 pt, max 11.24 pt
+
+  ast — taux réel 2.25 %
+    sans ajust. adverse    prédit  2.35 %  ECE 0.17 pt  Brier 0.01713
+
+--- 4. Chaîne complète (minutes ET pace prédits), n=25986 ---
+    cat      RMSE   vs taux seuls
+    pts    6.1539           22.4 %
+    reb    2.5444           19.5 %
+    ast    1.8649           11.5 %
+
+  Lecture : l'écart entre les deux blocs est le prix de l'incertitude
+  sur les minutes. C'est là que se trouve encore la marge, pas dans
+  le raffinement des taux.
